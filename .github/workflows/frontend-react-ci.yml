@@ -1,12 +1,17 @@
 name: Frontend React CI
 
-# Events that trigger this workflow
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 # Defines which tool versions should be used in all workflow jobs
+# (the pnpm version is defined by the `packageManager` field in `package.json`)
 env:
-  node: '22'
-  pnpm: '9'
+  node: '26'
 
 defaults:
   run:
@@ -18,20 +23,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup PNPM 💿
-        uses: pnpm/action-setup@v4
+        uses: actions/checkout@v7
+      - name: Setup pnpm 💿
+        uses: pnpm/action-setup@v6
         with:
-          version: ${{ env.pnpm }}
+          package_json_file: frontend-react/package.json
       - name: Setup Node 💿
-        uses: actions/setup-node@v3.8.2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node }}
-          cache: 'pnpm'
-          cache-dependency-path: '**/pnpm-lock.yaml'
-
+          cache: pnpm
+          cache-dependency-path: frontend-react/pnpm-lock.yaml
       - name: Install dependencies 📚
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Check code style 🧽
         run: pnpm run ci:style
 
@@ -40,20 +44,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup PNPM 💿
-        uses: pnpm/action-setup@v4
+        uses: actions/checkout@v7
+      - name: Setup pnpm 💿
+        uses: pnpm/action-setup@v6
         with:
-          version: ${{ env.pnpm }}
+          package_json_file: frontend-react/package.json
       - name: Setup Node 💿
-        uses: actions/setup-node@v3.8.2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node }}
-          cache: 'pnpm'
-          cache-dependency-path: '**/pnpm-lock.yaml'
-
+          cache: pnpm
+          cache-dependency-path: frontend-react/pnpm-lock.yaml
       - name: Install dependencies 📚
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Run Linter 📑
         run: pnpm run lint
 
@@ -62,27 +65,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup PNPM 💿
-        uses: pnpm/action-setup@v4
+        uses: actions/checkout@v7
+      - name: Setup pnpm 💿
+        uses: pnpm/action-setup@v6
         with:
-          version: ${{ env.pnpm }}
+          package_json_file: frontend-react/package.json
       - name: Setup Node 💿
-        uses: actions/setup-node@v3.8.2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node }}
-          cache: 'pnpm'
-          cache-dependency-path: '**/pnpm-lock.yaml'
-
+          cache: pnpm
+          cache-dependency-path: frontend-react/pnpm-lock.yaml
       - name: Install dependencies 📚
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Build library 📦
         run: pnpm run build
       - name: Pack library 📦
         run: pnpm pack
 
       - name: Upload package artifact 📤
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: package.tgz
           path: ./frontend-react/wuespace-telestion-*.tgz
@@ -93,20 +95,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup PNPM 💿
-        uses: pnpm/action-setup@v4
+        uses: actions/checkout@v7
+      - name: Setup pnpm 💿
+        uses: pnpm/action-setup@v6
         with:
-          version: ${{ env.pnpm }}
+          package_json_file: frontend-react/package.json
       - name: Setup Node 💿
-        uses: actions/setup-node@v3.8.2
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node }}
-          cache: 'pnpm'
-          cache-dependency-path: '**/pnpm-lock.yaml'
-
+          cache: pnpm
+          cache-dependency-path: frontend-react/pnpm-lock.yaml
       - name: Install dependencies 📚
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Run unit tests 🛃
-        run: |
-          pnpm run ci:test
+        run: pnpm run ci:test

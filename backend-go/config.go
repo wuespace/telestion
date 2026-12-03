@@ -2,6 +2,7 @@ package telestion
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"strings"
 )
@@ -33,12 +34,10 @@ func withServiceConfig(service *Service) error {
 
 // MergeMaps merges multiple maps into one.
 // If a key is present in multiple maps, the value of the last map is used.
-func MergeMaps(maps ...map[string]any) map[string]any {
+func MergeMaps(sources ...map[string]any) map[string]any {
 	res := make(map[string]any)
-	for _, m := range maps {
-		for k, v := range m {
-			res[k] = v
-		}
+	for _, m := range sources {
+		maps.Copy(res, m)
 	}
 	return res
 }

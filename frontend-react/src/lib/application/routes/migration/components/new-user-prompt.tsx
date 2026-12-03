@@ -1,5 +1,5 @@
 import { Button, Stack } from 'react-bootstrap';
-import { PromptAction } from '../model.ts';
+import type { PromptAction } from '../model.ts';
 
 export interface NewUserBannerProps {
 	isDefaultAvailable: boolean;

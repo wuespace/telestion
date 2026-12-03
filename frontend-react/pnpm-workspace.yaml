@@ -1,0 +1,7 @@
+# `@parcel/watcher` (via sass) ships prebuilt binaries; its install script is only a source-build fallback.
+allowBuilds:
+  '@parcel/watcher': false
+
+overrides:
+  # eslint-plugin-tsdoc pins an older @typescript-eslint/utils that doesn't support TypeScript 6 yet
+  'eslint-plugin-tsdoc>@typescript-eslint/utils': ^8.74.0

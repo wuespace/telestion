@@ -1,7 +1,7 @@
-import { PromptAction } from '../model.ts';
+import type { PromptAction } from '../model.ts';
 import { Button, Stack } from 'react-bootstrap';
 
-import { UserData } from '../../../../user-data';
+import type { UserData } from '../../../../user-data';
 
 export interface ExistingUserPrompt {
 	isDefaultAvailable: boolean;

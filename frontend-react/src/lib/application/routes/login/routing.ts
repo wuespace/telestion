@@ -1,6 +1,7 @@
-import { ActionFunctionArgs, redirect } from 'react-router-dom';
+import type { ActionFunctionArgs } from 'react-router';
+import { redirect } from 'react-router';
 import { attemptAutoLogin, isLoggedIn, login, LoginError } from '../../../auth';
-import { TelestionOptions } from '../../model.ts';
+import type { TelestionOptions } from '../../model.ts';
 import { wait } from '../../../utils';
 
 let resumeAfterLogin: string | undefined = undefined;

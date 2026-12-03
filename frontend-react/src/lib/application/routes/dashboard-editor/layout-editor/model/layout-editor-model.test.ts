@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, test } from 'vitest';
+import type { LayoutEditorState } from './layout-editor-model.ts';
 import {
 	deleteSelected,
 	getBounds,
 	getWidgetIds,
-	LayoutEditorState,
 	moveSelected,
 	moveSelection,
 	resizeSelected,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { setUser, getUser } from './state.ts';
-import { User } from './model.ts';
+import type { User } from './model.ts';
 
 describe('user', () => {
 	test('setUser', () => {

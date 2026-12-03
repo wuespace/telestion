@@ -1,4 +1,4 @@
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 import { isLoggedIn, logout } from '../../auth';
 import { wait } from '../../utils';
 import { resetResumeAfterLogin } from './login';

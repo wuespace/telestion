@@ -19,7 +19,7 @@ theme:
   custom_dir: overrides
   favicon: _theme_img/favicon.png
   palette:
-    - schema: default
+    - scheme: default
       primary: custom
       accent: custom
       toggle:

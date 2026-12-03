@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { generatePath, Link, useParams, useSubmit } from 'react-router-dom';
+import { generatePath, Link, useParams, useSubmit } from 'react-router';
 import { NavDropdown } from 'react-bootstrap';
 
-import { UserData } from '../../../user-data';
+import type { UserData } from '../../../user-data';
 
 const paramsSchema = z.object({
 	dashboardId: z.string().optional()

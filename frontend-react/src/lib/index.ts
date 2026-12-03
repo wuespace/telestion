@@ -35,6 +35,3 @@ export type { UserData } from './user-data';
 
 // auth
 export { useNats } from './auth';
-
-// nats
-export { JSONCodec } from './nats';

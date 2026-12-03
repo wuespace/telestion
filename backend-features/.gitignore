@@ -1,3 +1,7 @@
 # python venv
 .venv
 
+
+# python bytecode
+__pycache__/
+*.py[cod]

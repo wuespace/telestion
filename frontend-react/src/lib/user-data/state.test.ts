@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, test } from 'vitest';
-import { z } from 'zod';
 
 import { setUser } from '../auth';
 import { getUserData, setUserData } from './state.ts';
-import { userDataSchema } from './model.ts';
 
 describe('userData', () => {
 	beforeEach(() => {
@@ -34,7 +32,7 @@ describe('userData', () => {
 			version: '1.0.0',
 			dashboards: {},
 			widgetInstances: {}
-		} as z.infer<typeof userDataSchema>;
+		};
 		localStorage.setItem(
 			'userdata-test-nats://localhost:4222',
 			JSON.stringify(testUserData)
@@ -50,7 +48,7 @@ describe('userData', () => {
 				version: '1.0.0',
 				dashboards: {},
 				widgetInstances: {}
-			} as z.infer<typeof userDataSchema>);
+			});
 		}).toThrow();
 	});
 
@@ -60,7 +58,7 @@ describe('userData', () => {
 				version: '1.jfowejf0.0',
 				dashboards: {},
 				widgetInstances: {}
-			} as z.infer<typeof userDataSchema>);
+			});
 		}).toThrow();
 	});
 
@@ -69,7 +67,7 @@ describe('userData', () => {
 			version: '1.0.0',
 			dashboards: {},
 			widgetInstances: {}
-		} as z.infer<typeof userDataSchema>;
+		};
 		setUserData(testUserData);
 
 		expect(localStorage.getItem('userdata-test-nats://localhost:4222')).toEqual(

@@ -1,4 +1,4 @@
-import { Widget } from './model.ts';
+import type { Widget } from './model.ts';
 
 /**
  * A mapping of widget ids to widget objects.

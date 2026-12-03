@@ -1,22 +1,47 @@
 name: Backend Deno CI
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 defaults:
   run:
     working-directory: ./backend-deno
 
 jobs:
-  test:
-    name: Test
+  check:
+    name: Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup Virtual Environment 🛠️
-        run: |-
-          ../backend-features/tools/setup-venv.sh
+        uses: actions/checkout@v7
+      - name: Setup Deno 🦕
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+          cache: true
+      - name: Check formatting 🧽
+        run: deno fmt --check
+      - name: Lint 📑
+        run: deno lint
+      - name: Type check 🔍
+        run: deno check mod.ts testbed.e2e.ts samples/*/mod.ts
+      - name: Check JSR package 📦
+        run: deno publish --dry-run --allow-dirty
+
+  behavior-test:
+    name: Behavior Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 📥
+        uses: actions/checkout@v7
+      - name: Setup uv 🛠️
+        uses: astral-sh/setup-uv@v10.4.2 # no floating major tags
+        with:
+          cache-dependency-glob: backend-features/uv.lock
       - name: Run Tests 🧪
-        run: |-
-          . ../backend-features/.venv/bin/activate
-          ../backend-features/run-tests.py -v .
+        run: uv run --project ../backend-features ../backend-features/run-tests.py -v .

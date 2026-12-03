@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { SetStateAction } from 'react';
-import { widgetInstanceSchema } from '@wuespace/telestion/user-data';
+import type { z } from 'zod';
+import type { SetStateAction } from 'react';
+import type { widgetInstanceSchema } from '@wuespace/telestion/user-data';
 
 /**
  * The base type for all widget configurations.

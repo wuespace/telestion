@@ -16,7 +16,7 @@ pnpm i @wuespace/telestion
 ## Features
 
 - An easy way to build a Telestion frontend
-- Based on [Vite](https://vitejs.dev/) and [React](https://reactjs.org/)
+- Based on [Vite](https://vite.dev/) and [React](https://react.dev/)
 - Using [Bootstrap](https://getbootstrap.com/) for easy styling
 - one simple `initTelestion` function to initialize a Telestion frontend for minimal boilerplate
 - handles the connection to the Telestion backend services

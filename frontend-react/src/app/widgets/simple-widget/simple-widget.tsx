@@ -1,12 +1,10 @@
 import { useCallback, useState } from 'react';
-import { JSONCodec, Msg } from 'nats.ws';
+import type { Msg } from '@nats-io/nats-core';
 import { z } from 'zod';
 import { useWidgetConfig } from '../../../lib';
 import { useNatsSubscription } from '../../../lib/auth';
 
-import { WidgetConfig } from './index.tsx';
-
-const codec = JSONCodec();
+import type { WidgetConfig } from './index.tsx';
 
 const messageSchema = z.string();
 
@@ -15,7 +13,7 @@ export function SimpleWidget() {
 	const { text } = useWidgetConfig<WidgetConfig>();
 	const [state, setState] = useState('[none]');
 	const updateState = useCallback((message: Msg) => {
-		setState(messageSchema.parse(codec.decode(message.data)));
+		setState(messageSchema.parse(message.json()));
 	}, []);
 	useNatsSubscription('test', updateState);
 

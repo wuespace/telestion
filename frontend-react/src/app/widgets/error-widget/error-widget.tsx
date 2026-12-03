@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react';
 
 export function ErrorWidget() {
-	const [showError, setShowError] = useState(false);
+	const [errorTime, setErrorTime] = useState<string>();
 	useEffect(() => {
 		const timeout = setTimeout(() => {
-			setShowError(true);
+			setErrorTime(new Date().toISOString());
 		}, 3_000);
 		return () => clearTimeout(timeout);
 	}, []);
 
-	if (showError) {
-		throw new Error(
-			`Test error thrown by the error widget at ${new Date().toISOString()}`
-		);
+	if (errorTime) {
+		throw new Error(`Test error thrown by the error widget at ${errorTime}`);
 	}
 
 	return (

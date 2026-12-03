@@ -1,8 +1,8 @@
 import { isLoggedIn } from '../../../auth';
-import { generatePath, redirect } from 'react-router-dom';
+import { generatePath, redirect } from 'react-router';
 import { getUserData } from '../../../user-data';
 import { isUserDataUpToDate } from '../../../utils';
-import { TelestionOptions } from '../../model.ts';
+import type { TelestionOptions } from '../../model.ts';
 
 export function dashboardIndexLoader({ version }: TelestionOptions) {
 	return () => {

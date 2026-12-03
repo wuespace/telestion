@@ -1,5 +1,5 @@
-import { createBrowserRouter } from 'react-router-dom';
-import { TelestionOptions } from './model.ts';
+import { createBrowserRouter } from 'react-router';
+import type { TelestionOptions } from './model.ts';
 
 // Route elements, loaders, actions
 import {

@@ -1,18 +1,21 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { z } from 'zod';
 import { clsx } from 'clsx';
-import { DndContext, DragEndEvent } from '@dnd-kit/core';
+import type { DragEndEvent } from '@dnd-kit/core';
+import { DndContext } from '@dnd-kit/core';
 
-import {
-	anyInBounds,
+import type {
 	Bounds,
 	Coordinate,
+	LayoutEditorProps,
+	LayoutEditorState
+} from '..';
+import {
+	anyInBounds,
 	deleteSelected,
 	fillWith,
 	getBounds,
 	getWidgetIds,
-	LayoutEditorProps,
-	LayoutEditorState,
 	moveSelected,
 	moveSelection,
 	resizeGrid,
@@ -169,8 +172,8 @@ export function LayoutEditor(props: LayoutEditorProps) {
 					onResizeGrid={onGridResize}
 				/>
 
-				{/* eslint-disable jsx-a11y/no-noninteractive-tabindex */}
-				{/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+				{/* eslint-disable jsx-a11y-x/no-noninteractive-tabindex */}
+				{/* eslint-disable-next-line jsx-a11y-x/no-static-element-interactions */}
 				<div
 					className={clsx(styles.grid)}
 					style={{

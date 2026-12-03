@@ -1,6 +1,7 @@
-import { KeyboardEvent, useMemo } from 'react';
+import type { KeyboardEvent } from 'react';
+import { useMemo } from 'react';
 
-import { Coordinate } from '..';
+import type { Coordinate } from '..';
 
 export const DELTA_MAP = {
 	// Arrow keys

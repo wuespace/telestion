@@ -1,6 +1,6 @@
-import { TelestionOptions } from '../model.ts';
+import type { TelestionOptions } from '../model.ts';
 import { isLoggedIn } from '../../auth';
-import { generatePath, redirect } from 'react-router-dom';
+import { generatePath, redirect } from 'react-router';
 import { getEmptyDashboard, getUserData, setUserData } from '../../user-data';
 import { isUserDataUpToDate } from '../../utils';
 

@@ -197,7 +197,7 @@ export type FooMessage = z.infer<typeof fooMessageSchema>;//(4)!
    // ...
    
    const fooMessage = fooMessageSchema.parse(
-     jsonCodec.decode(message.data)
+     message.json()
    );
    foo(fooMessage); // This works now!
    ```
@@ -431,7 +431,7 @@ console.log(response.data);
 
 1. Call the `request` method on the `NatsConnection` object. This method returns a `Promise` that resolves when the response is received. The response has the same form as the messages we've already seen in our `for await` loops.
 2. Specify the subject to send the request to.
-3. Encode the request message data using the `jsonCodec` codec. This is the same as we've done before.
+3. Encode the request message data as a JSON string. NATS accepts strings (and `Uint8Array`s) as message data.
 
 !!! tip "Tip: Specifying a timeout"
  As it is, our code will wait forever for a response. This is probably not what we want. We can specify a timeout by passing a second argument to the `request` method:

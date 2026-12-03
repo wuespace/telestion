@@ -21,10 +21,10 @@ import './index.scss';
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { RouterProvider } from 'react-router-dom';
+import { RouterProvider } from 'react-router/dom';
 
 import { registerWidgets } from '../widget';
-import { TelestionOptions } from './model.ts';
+import type { TelestionOptions } from './model.ts';
 import { createTelestionRouter } from './telestion-router.tsx';
 
 export * from './model.ts';

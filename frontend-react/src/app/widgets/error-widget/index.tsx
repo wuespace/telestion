@@ -1,5 +1,5 @@
 import { ErrorWidget } from './error-widget.tsx';
-import { Widget } from '../../../lib';
+import type { Widget } from '../../../lib';
 import { WidgetConfigWrapper } from '@wuespace/telestion/widget';
 
 export const errorWidget: Widget = {

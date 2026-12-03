@@ -1,6 +1,6 @@
 import styles from './dashboard-index-page.module.css';
 import { Button, Card } from 'react-bootstrap';
-import { Form } from 'react-router-dom';
+import { Form } from 'react-router';
 
 export function DashboardIndexPage() {
 	return (

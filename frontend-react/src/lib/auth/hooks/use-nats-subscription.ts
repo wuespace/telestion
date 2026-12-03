@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Msg, SubscriptionOptions } from 'nats.ws';
+import type { Msg, SubscriptionOptions } from '@nats-io/nats-core';
 import { useNats } from './use-nats.ts';
 
 export function useNatsSubscription(

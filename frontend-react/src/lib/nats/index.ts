@@ -1,28 +1,43 @@
 /**
  * @packageDocumentation
  *
- * Re-exporting the most used types and functions from the `nats.ws` package.
+ * Re-exporting the most used types and functions from the `@nats-io/nats-core` package.
  *
  * @example
  * ```tsx
- * import { Msg, JSONCodec, ... } from '@wuespace/telestion/nats';
+ * import { Msg, headers, ... } from '@wuespace/telestion/nats';
  * ```
  *
  * @see https://docs.nats.io/using-nats/developer
- * @see https://github.com/nats-io/nats.ws#readme
+ * @see https://github.com/nats-io/nats.js/tree/main/core#readme
  */
-export { JSONCodec, StringCodec, headers } from 'nats.ws';
+export {
+	headers,
+	errors,
+	AuthorizationError,
+	ClosedConnectionError,
+	ConnectionError,
+	DrainingConnectionError,
+	InvalidArgumentError,
+	InvalidOperationError,
+	InvalidSubjectError,
+	NoRespondersError,
+	PermissionViolationError,
+	ProtocolError,
+	RequestError,
+	TimeoutError,
+	UserAuthenticationExpiredError
+} from '@nats-io/nats-core';
 export type {
-	NatsError,
 	NatsConnection,
 	Codec,
 	Msg,
 	MsgHdrs,
-	Sub,
+	Payload,
 	SubOpts,
 	Subscription,
 	SubscriptionOptions,
-	MsgRequest,
 	RequestOptions,
+	Status,
 	PublishOptions
-} from 'nats.ws';
+} from '@nats-io/nats-core';

@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import { BaseWidgetConfiguration } from '@wuespace/telestion/widget/configuration/model.tsx';
+import type { BaseWidgetConfiguration } from '@wuespace/telestion/widget/configuration/model.tsx';
 
 /**
  * A widget that can be used in widget instances on dashboards.

@@ -6,7 +6,7 @@ This sample publishes a random JSON message in a given frequency.
 
 The following configuration options are available:
 
-| Option | Description | Default |
-| ------ | ----------- | ------- |
-| `DATA_SUBJECT` | The data subject to publish messages to | (required) |
-| `FREQUENCY` | The frequency in which to publish messages (in milliseconds) | `3000` |
+| Option         | Description                                                  | Default    |
+| -------------- | ------------------------------------------------------------ | ---------- |
+| `DATA_SUBJECT` | The data subject to publish messages to                      | (required) |
+| `FREQUENCY`    | The frequency in which to publish messages (in milliseconds) | `3000`     |

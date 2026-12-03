@@ -1,4 +1,4 @@
-import { startService } from "jsr:@wuespace/telestion";
+import { startService } from "@wuespace/telestion";
 
 const disableNats = Deno.env.get("X_DISABLE_NATS") === "1";
 

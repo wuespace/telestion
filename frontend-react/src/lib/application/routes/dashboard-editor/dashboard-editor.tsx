@@ -1,11 +1,7 @@
 import { z } from 'zod';
-import {
-	Form,
-	useActionData,
-	useLoaderData,
-	useSubmit
-} from 'react-router-dom';
-import { ChangeEvent, useCallback, useEffect, useState } from 'react';
+import { Form, useActionData, useLoaderData, useSubmit } from 'react-router';
+import type { ChangeEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { clsx } from 'clsx';
 import {
 	Alert,
@@ -24,9 +20,9 @@ import {
 import { generateDashboardId } from '@wuespace/telestion/utils';
 import { getWidgetById, getWidgets } from '@wuespace/telestion/widget';
 import { WidgetConfigurationContextProvider } from '@wuespace/telestion/widget/configuration/configuration-context.tsx';
+import type { LayoutEditorState } from './layout-editor';
 import {
 	LayoutEditor,
-	LayoutEditorState,
 	selectedWidgetId as getSelectedWidgetId
 } from './layout-editor';
 

@@ -4,7 +4,7 @@ import {
 	useActionData,
 	useLoaderData,
 	useNavigation
-} from 'react-router-dom';
+} from 'react-router';
 import { Alert, Button, Card, Form, Spinner } from 'react-bootstrap';
 
 import styles from './login-page.module.css';

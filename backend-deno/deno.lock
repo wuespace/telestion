@@ -1,49 +1,54 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@nats-io/nats-core@3.2.0": "3.2.0",
-    "jsr:@nats-io/nats-core@^3.2.0": "3.2.0",
-    "jsr:@nats-io/nkeys@2.0.3": "2.0.3",
-    "jsr:@nats-io/nuid@2.0.3": "2.0.3",
-    "jsr:@nats-io/transport-deno@^3.2.0": "3.2.0",
-    "jsr:@std/assert@^1.0.15": "1.0.15",
-    "jsr:@std/bytes@^1.0.5": "1.0.6",
-    "jsr:@std/cli@^1.0.23": "1.0.23",
-    "jsr:@std/internal@^1.0.10": "1.0.12",
-    "jsr:@std/internal@^1.0.12": "1.0.12",
-    "jsr:@std/io@0.225.2": "0.225.2",
-    "jsr:@std/json@^1.0.2": "1.0.2",
-    "jsr:@std/jsonc@^1.0.2": "1.0.2",
-    "jsr:@std/path@^1.1.2": "1.1.2",
-    "jsr:@zod/zod@^4.1.12": "4.1.12",
+    "jsr:@nats-io/nats-core@3.5.0": "3.5.0",
+    "jsr:@nats-io/nats-core@^3.5.0": "3.5.0",
+    "jsr:@nats-io/nkeys@2.1.0": "2.1.0",
+    "jsr:@nats-io/nuid@3.1.0": "3.1.0",
+    "jsr:@nats-io/transport-deno@^3.5.0": "3.5.0",
+    "jsr:@std/assert@^1.0.19": "1.0.19",
+    "jsr:@std/bytes@^1.0.6": "1.0.6",
+    "jsr:@std/cli@^1.0.32": "1.0.32",
+    "jsr:@std/encoding@*": "1.0.10",
+    "jsr:@std/encoding@^1.0.11": "1.0.11",
+    "jsr:@std/fmt@^1.0.10": "1.0.10",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
+    "jsr:@std/internal@^1.0.14": "1.0.14",
+    "jsr:@std/io@0.225.3": "0.225.3",
+    "jsr:@std/json@^1.1.0": "1.1.0",
+    "jsr:@std/jsonc@^1.0.3": "1.0.3",
+    "jsr:@std/path@*": "1.1.6",
+    "jsr:@std/path@^1.1.6": "1.1.6",
+    "jsr:@zod/zod@*": "4.6.7",
+    "jsr:@zod/zod@^4.6.7": "4.6.7",
     "npm:tweetnacl@1.0.3": "1.0.3"
   },
   "jsr": {
-    "@nats-io/nats-core@3.2.0": {
-      "integrity": "63d4958c9327de4d1ad436a17969290df7c96f9f887c3190e05839574aaa9e9b",
+    "@nats-io/nats-core@3.5.0": {
+      "integrity": "195e29e464a7001433ba22be60caed4681f44f57345ba01c11b6485dc96c8029",
       "dependencies": [
         "jsr:@nats-io/nkeys",
         "jsr:@nats-io/nuid"
       ]
     },
-    "@nats-io/nkeys@2.0.3": {
-      "integrity": "e92c96eea32b559f2e0f32555b49376942d66c07e59efff9180dbf29e516fbd8",
+    "@nats-io/nkeys@2.1.0": {
+      "integrity": "e0f1988e342695f5bfcaf400652b7f103e67189fe252b1d7a741f45790a4eeb4",
       "dependencies": [
         "npm:tweetnacl"
       ]
     },
-    "@nats-io/nuid@2.0.3": {
-      "integrity": "c1069446e43dfa4f5e599c398a1bfc1be0c8dab1c839b6d2b9c3617cc1998306"
+    "@nats-io/nuid@3.1.0": {
+      "integrity": "ebd5fac37850648d48980b40baf1f67d9811aa855d6dce2fd5b54f91de4911e2"
     },
-    "@nats-io/transport-deno@3.2.0": {
-      "integrity": "c6f8446bb38357063f5056d1fa8c76191828fcc356cccd513792281ed1ad0d26",
+    "@nats-io/transport-deno@3.5.0": {
+      "integrity": "40942329834172a32af4634a7ef94623951f048e12b7f23b33d554bd4f1aa64a",
       "dependencies": [
-        "jsr:@nats-io/nats-core@3.2.0",
+        "jsr:@nats-io/nats-core@3.5.0",
         "jsr:@std/io"
       ]
     },
-    "@std/assert@1.0.15": {
-      "integrity": "d64018e951dbdfab9777335ecdb000c0b4e3df036984083be219ce5941e4703b",
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
       "dependencies": [
         "jsr:@std/internal@^1.0.12"
       ]
@@ -54,38 +59,48 @@
     "@std/bytes@1.0.6": {
       "integrity": "f6ac6adbd8ccd99314045f5703e23af0a68d7f7e58364b47d2c7f408aeb5820a"
     },
-    "@std/cli@1.0.23": {
-      "integrity": "bf95b7a9425ba2af1ae5a6359daf58c508f2decf711a76ed2993cd352498ccca",
+    "@std/cli@1.0.32": {
+      "integrity": "188b3a100d6202d64e3f5bd3d799c7fa4f6d77f92cc65eb7f641c1fa0aa92a66",
       "dependencies": [
-        "jsr:@std/internal@^1.0.12"
+        "jsr:@std/fmt",
+        "jsr:@std/internal@^1.0.14"
       ]
     },
-    "@std/internal@1.0.12": {
-      "integrity": "972a634fd5bc34b242024402972cd5143eac68d8dffaca5eaa4dba30ce17b027"
+    "@std/encoding@1.0.10": {
+      "integrity": "8783c6384a2d13abd5e9e87a7ae0520a30e9f56aeeaa3bdf910a3eaaf5c811a1"
     },
-    "@std/io@0.225.2": {
-      "integrity": "3c740cd4ee4c082e6cfc86458f47e2ab7cb353dc6234d5e9b1f91a2de5f4d6c7",
+    "@std/encoding@1.0.11": {
+      "integrity": "e7cef2f0b3153bccc17431e7c864a1de03a4b6d9647389c43e08aaa775d37385"
+    },
+    "@std/fmt@1.0.10": {
+      "integrity": "90dfba288802ac6de82fb31d0917eb9e4450b9925b954d5e51fc29ac07419db5"
+    },
+    "@std/internal@1.0.14": {
+      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    },
+    "@std/io@0.225.3": {
+      "integrity": "27b07b591384d12d7b568f39e61dff966b8230559122df1e9fd11cc068f7ddd1",
       "dependencies": [
         "jsr:@std/bytes"
       ]
     },
-    "@std/json@1.0.2": {
-      "integrity": "d9e5497801c15fb679f55a2c01c7794ad7a5dfda4dd1bebab5e409cb5e0d34d4"
+    "@std/json@1.1.0": {
+      "integrity": "93330d3ed4054d6b1ffe54b075432c80a5f671be77277b978931e018014cb1cc"
     },
-    "@std/jsonc@1.0.2": {
-      "integrity": "909605dae3af22bd75b1cbda8d64a32cf1fd2cf6efa3f9e224aba6d22c0f44c7",
+    "@std/jsonc@1.0.3": {
+      "integrity": "9a4bb168c6b64e8e89944e45f96390a6e6e6865f59f02f0a70b24653911f2d64",
       "dependencies": [
         "jsr:@std/json"
       ]
     },
-    "@std/path@1.1.2": {
-      "integrity": "c0b13b97dfe06546d5e16bf3966b1cadf92e1cc83e56ba5476ad8b498d9e3038",
+    "@std/path@1.1.6": {
+      "integrity": "c68485c2a4dfbb5ae3cc74fae4e8c4e5d874cf8a8ed12927917235c758b46cbe",
       "dependencies": [
-        "jsr:@std/internal@^1.0.10"
+        "jsr:@std/internal@^1.0.14"
       ]
     },
-    "@zod/zod@4.1.12": {
-      "integrity": "5876ed4c6d44673faf5120f0a461a2ada2eb6c735329d3ebaf5ba1fc08387695"
+    "@zod/zod@4.6.7": {
+      "integrity": "6706868ce1e1907362e1bf008e298e482723345f0ba4125c43e5b9fd7960b186"
     }
   },
   "npm": {
@@ -110,13 +125,14 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@nats-io/nats-core@^3.2.0",
-      "jsr:@nats-io/transport-deno@^3.2.0",
-      "jsr:@std/assert@^1.0.15",
-      "jsr:@std/cli@^1.0.23",
-      "jsr:@std/jsonc@^1.0.2",
-      "jsr:@std/path@^1.1.2",
-      "jsr:@zod/zod@^4.1.12"
+      "jsr:@nats-io/nats-core@^3.5.0",
+      "jsr:@nats-io/transport-deno@^3.5.0",
+      "jsr:@std/assert@^1.0.19",
+      "jsr:@std/cli@^1.0.32",
+      "jsr:@std/encoding@^1.0.11",
+      "jsr:@std/jsonc@^1.0.3",
+      "jsr:@std/path@^1.1.6",
+      "jsr:@zod/zod@^4.6.7"
     ]
   }
 }

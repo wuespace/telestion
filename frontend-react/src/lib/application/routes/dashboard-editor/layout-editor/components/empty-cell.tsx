@@ -1,7 +1,8 @@
-import { Ref, useCallback } from 'react';
+import type { Ref } from 'react';
+import { useCallback } from 'react';
 import { clsx } from 'clsx';
 
-import { Bounds } from '../model/layout-editor-model.ts';
+import type { Bounds } from '../model/layout-editor-model.ts';
 
 import styles from './layout-editor.module.css';
 
