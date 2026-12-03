@@ -24,11 +24,15 @@ This ensures that the import gets aliases to the repository's library files.
 
 ### Running the sample
 
-All samples get packaged into a single docker image, based on the [`Dockerfile`](./Dockerfile) in this directory.
+All samples get packaged into a single docker image, based on the
+[`Dockerfile`](./Dockerfile) in this directory.
 
-The `Dockerfile` gets built from the context of the [`backend-deno`](../) directory. This is done to ensure it has access to the repository's library `mod.ts` file.
+The `Dockerfile` gets built from the context of the [`backend-deno`](../)
+directory. This is done to ensure it has access to the repository's library
+`mod.ts` file.
 
-To add your sample to the `docker-compose.yml` file, add the following to the `services` section:
+To add your sample to the `docker-compose.yml` file, add the following to the
+`services` section:
 
 ```yaml
 <service-name>:
@@ -42,9 +46,11 @@ To add your sample to the `docker-compose.yml` file, add the following to the `s
     - .common.env
 ```
 
-Replace `<service-name>` with the name of your sample. For example, if your sample is named `hello_world`, replace `<service-name>` with `hello_world`.
+Replace `<service-name>` with the name of your sample. For example, if your
+sample is named `hello_world`, replace `<service-name>` with `hello_world`.
 
-You then have to rebuild the docker image by running the following command from the `samples` directory:
+You then have to rebuild the docker image by running the following command from
+the `samples` directory:
 
 ```bash
 docker compose up --build
@@ -54,4 +60,6 @@ docker compose up --build
 
 The docker image may, in the future, be published to a docker registry.
 
-This way, projects can easily include the samples in their `docker-compose.yml` file without having to download them locally in their projects for useful services.
+This way, projects can easily include the samples in their `docker-compose.yml`
+file without having to download them locally in their projects for useful
+services.

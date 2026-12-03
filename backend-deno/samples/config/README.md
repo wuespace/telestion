@@ -2,8 +2,8 @@
 
 This sample shows how to use the configuration system.
 
-In addition to parsing the config for further use,
-all configuration options are printed to the console.
+In addition to parsing the config for further use, all configuration options are
+printed to the console.
 
 ## Configuration Options
 

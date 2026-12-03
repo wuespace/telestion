@@ -1,6 +1,6 @@
-import { startService } from "jsr:@wuespace/telestion";
-import { encodeHex } from "jsr:@std/encoding/hex";
-import { resolve } from "jsr:@std/path";
+import { startService } from "@wuespace/telestion";
+import { encodeHex } from "@std/encoding/hex";
+import { resolve } from "@std/path";
 
 const encoder = new TextEncoder();
 

@@ -1,5 +1,5 @@
-import { startService } from "jsr:@wuespace/telestion";
-import { z } from "jsr:@zod/zod";
+import { startService } from "@wuespace/telestion";
+import { z } from "@zod/zod";
 
 const { messageBus, config } = await startService();
 

@@ -5,7 +5,7 @@ services:
       - "4222"
       - "8222"
     # volumes:
-      # - ./nats.conf:/etc/nats.conf
+  # - ./nats.conf:/etc/nats.conf
   config:
     build:
       context: ../

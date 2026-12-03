@@ -34,7 +34,10 @@ export interface StartServiceConfig {
   natsMock?: unknown;
 }
 
-const StartServiceConfigSchema: ZodType<StartServiceConfig, Partial<StartServiceConfig>> = z.object({
+const StartServiceConfigSchema: ZodType<
+  StartServiceConfig,
+  Partial<StartServiceConfig>
+> = z.object({
   nats: z.boolean().default(true),
   overwriteArgs: z.array(z.string()).optional(),
   natsMock: z.unknown().optional(),
