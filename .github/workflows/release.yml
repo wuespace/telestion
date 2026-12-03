@@ -19,6 +19,10 @@ name: Release
 #
 # Note: npm and JSR publishing use OIDC ("trusted publishing"), so no tokens are needed.
 # The npm trusted publisher must be configured for this workflow file (`release.yml`).
+#
+# npm releases are *staged*: after the workflow has finished, a maintainer has to approve
+# the staged version (with 2FA) on npmjs.com or via `npm stage approve <stage-id>`
+# (see `npm stage list @wuespace/telestion`) before it becomes available.
 
 on:
   push:
@@ -121,6 +125,8 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           jq --arg version "$version" '.version = $version' package.json > tmp.$$.json
           mv tmp.$$.json package.json
-      - name: Publish to npm 📦
-        # npm CLI (instead of pnpm) for OIDC trusted publishing
-        run: npm publish --access public --tag ${{ contains(github.ref_name, '-') && 'next' || 'latest' }}
+      - name: Stage for publishing on npm 📦
+        # Staged publishing: the package only becomes public once a maintainer approves it
+        # (with 2FA) on npmjs.com or via `npm stage approve <stage-id>`.
+        # npm CLI (instead of pnpm) for OIDC trusted publishing.
+        run: npm stage publish --access public --tag ${{ contains(github.ref_name, '-') && 'next' || 'latest' }}
