@@ -1,22 +1,43 @@
 name: Backend Go CI
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 defaults:
   run:
     working-directory: ./backend-go
 
 jobs:
-  test:
-    name: Test
+  unit-test:
+    name: Unit Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 📥
-        uses: actions/checkout@v3.6.0
-      - name: Setup Virtual Environment 🛠️
-        run: |-
-          ../backend-features/tools/setup-venv.sh
+        uses: actions/checkout@v7
+      - name: Setup Go 🐹
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: backend-go/go.mod
+          cache-dependency-path: backend-go/go.sum
+      - name: Vet 📑
+        run: go vet ./...
+      - name: Run unit tests 🛃
+        run: go test ./...
+
+  behavior-test:
+    name: Behavior Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 📥
+        uses: actions/checkout@v7
+      - name: Setup uv 🛠️
+        uses: astral-sh/setup-uv@v10
+        with:
+          cache-dependency-glob: backend-features/uv.lock
       - name: Run Tests 🧪
-        run: |-
-          . ../backend-features/.venv/bin/activate
-          ../backend-features/run-tests.py -v .
+        run: uv run --project ../backend-features ../backend-features/run-tests.py -v .
