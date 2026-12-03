@@ -54,13 +54,22 @@ def run_testbed(context, cmd="", disable_nats=False) -> dict:
     env['X_DISABLE_NATS'] = '1' if disable_nats else '0'
 
     try:
-        result = context.docker.containers.run(
+        # Run detached and read the logs explicitly: the non-detached variant of `containers.run()` only returns
+        # the output for the `json-file` and `journald` logging drivers (but not, e.g., for Docker Desktop's `local`).
+        container = context.docker.containers.run(
             context.testbed,
             cmd,
             environment=env,
-            auto_remove=True,
             network=nats_network_name(context),
-        ).splitlines()[-1].decode()
+            detach=True,
+        )
+        try:
+            container.wait()
+            output = container.logs(stdout=True, stderr=False)
+        finally:
+            container.remove(force=True)
+
+        result = output.decode().splitlines()[-1]
 
         print(f"Result: {result}")
 

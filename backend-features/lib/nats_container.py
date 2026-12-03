@@ -1,6 +1,12 @@
 import os
+import time
 
 from docker.client import DockerClient
+from docker.models.containers import Container
+
+NATS_IMAGE = 'nats:2'
+NATS_READY_MESSAGE = b'Server is ready'
+NATS_READY_TIMEOUT_SECONDS = 15
 
 
 def setup_nats(context):
@@ -12,8 +18,8 @@ def setup_nats(context):
     assert hasattr(context, 'nats_config_file')
 
     nats_network = context.docker.networks.create(nats_network_name(context))
-    context.docker.containers.run(
-        'nats:latest',
+    container = context.docker.containers.run(
+        NATS_IMAGE,
         '-c /nats/nats.conf',
         detach=True,
         name=nats_container_name(context),
@@ -23,6 +29,7 @@ def setup_nats(context):
             f"{context.nats_config_file}:/nats/nats.conf:ro"
         ],
     )
+    wait_for_nats_ready(container, 0)
 
 
 def restart_nats(context):
@@ -32,7 +39,30 @@ def restart_nats(context):
     """
     assert isinstance(context.docker, DockerClient)
 
-    context.docker.containers.get(nats_container_name(context)).restart()
+    container = context.docker.containers.get(nats_container_name(context))
+    ready_count = container.logs().count(NATS_READY_MESSAGE)
+    container.restart()
+
+    # While disconnected from the network (NATS server "offline"), the server cannot bind to its configured host,
+    # so it never becomes ready. In this case, `nats_online()` restarts it again after reconnecting it.
+    container.reload()
+    if nats_network_name(context) in container.attrs['NetworkSettings']['Networks']:
+        wait_for_nats_ready(container, ready_count)
+
+
+def wait_for_nats_ready(container: Container, previous_ready_count: int):
+    """
+    Wait until the NATS server (re-)started and accepts connections.
+
+    Without this, services started right after a (re-)start of the NATS server can race the server's startup.
+    :param container: The NATS container
+    :param previous_ready_count: How often the server has reported being ready before the (re-)start
+    """
+    deadline = time.monotonic() + NATS_READY_TIMEOUT_SECONDS
+    while container.logs().count(NATS_READY_MESSAGE) <= previous_ready_count:
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"NATS server did not become ready within {NATS_READY_TIMEOUT_SECONDS} seconds")
+        time.sleep(0.1)
 
 
 def nats_container_name(context):

@@ -1,0 +1,19 @@
+[project]
+name = "telestion-backend-features"
+version = "0.0.0"
+description = "Language-independent behavior specification and test runner for Telestion backend services"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    # we need this to execute Cucumber tests
+    "behave>=1.3.3",
+    # we need this to interact with docker on the system
+    "docker>=7.2.0",
+    # JSON schema for testbed service response validation
+    "jsonschema>=4.26.0",
+]
+
+[tool.uv]
+# This is not a distributable package, just a test suite with its dependencies
+package = false

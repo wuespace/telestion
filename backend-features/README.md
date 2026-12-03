@@ -56,26 +56,18 @@ graph LR
 
 ### Natively
 
-Create the Python virtual environment with the helper script:
+The test runner is a Python project managed with [uv](https://docs.astral.sh/uv/).
+Install uv, then run the tests against a testbed directory (containing a `Dockerfile`), for example:
 
 ```shell
-./tools/setup-venv.sh
+uv run ./run-tests.py ../backend-deno
 ```
 
-Source the virtual environment:
-
-```shell
-. .venv/bin/activate
-```
-
-Run the tests with:
-
-```shell
-./run-tests.py ./sample-service
-```
+uv automatically creates the virtual environment (`.venv`) with the Python version from `.python-version` and the
+locked dependencies from `uv.lock` on the first run.
 
 > [!NOTE]
-> You can also run the tests from any other directory.
+> You can also run the tests from any other directory, e.g., `uv run --project ../backend-features ../backend-features/run-tests.py .`.
 
 > [!NOTE]
 > Run `./run-tests.py --help` for more options, such as verbose output.
