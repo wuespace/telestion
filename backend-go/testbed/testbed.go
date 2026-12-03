@@ -5,6 +5,7 @@ import (
 	"fmt"
 	. "github.com/wuespace/telestion/backend-go"
 	"os"
+	"slices"
 )
 
 func main() {
@@ -49,10 +50,8 @@ func PrintResponse(response *Response) {
 }
 
 func WithNatsDisabledIfRequested() ServiceOption {
-	for _, env := range os.Environ() {
-		if env == "X_DISABLE_NATS=1" {
-			return WithoutNats()
-		}
+	if slices.Contains(os.Environ(), "X_DISABLE_NATS=1") {
+		return WithoutNats()
 	}
 	return func(_ *Service) error {
 		// no-op
