@@ -1,9 +1,9 @@
-import { redirect } from 'react-router-dom';
+import { redirect } from 'react-router';
 
 import { isLoggedIn } from '../../auth';
 import { getUserData } from '../../user-data';
 import { isUserDataUpToDate } from '../../utils';
-import { TelestionOptions } from '../model.ts';
+import type { TelestionOptions } from '../model.ts';
 
 export function rootLoader({ version }: TelestionOptions) {
 	return () => {

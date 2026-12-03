@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react';
-import { DndContext, DragEndEvent, useDraggable } from '@dnd-kit/core';
+import { useState } from 'react';
+import type { DragEndEvent } from '@dnd-kit/core';
+import { DndContext, useDraggable } from '@dnd-kit/core';
 import { CSS as CSSUtil } from '@dnd-kit/utilities';
 import { clsx } from 'clsx';
 
-import { Bounds, Coordinate } from '../model/layout-editor-model.ts';
+import type { Bounds, Coordinate } from '../model/layout-editor-model.ts';
 import { ResizeHandle } from './resize-handle.tsx';
 
 import styles from './layout-editor.module.css';
@@ -32,32 +33,29 @@ export function LayoutEditorWidgetInstance(props: {
 		x: 0,
 		y: 0
 	});
-	const onResizeEnd = useCallback(
-		(event: DragEndEvent) => {
-			const resizeDelta = event.delta; // delta in px
-			const oldBounds = props.bounds; // previous bounds to select
+	const onResizeEnd = (event: DragEndEvent) => {
+		const resizeDelta = event.delta; // delta in px
+		const oldBounds = props.bounds; // previous bounds to select
 
-			if (!widgetInstanceNode.current)
-				throw new Error('widgetInstanceNode.current is null');
+		if (!widgetInstanceNode.current)
+			throw new Error('widgetInstanceNode.current is null');
 
-			const originalNodeWidth =
-				widgetInstanceNode.current.offsetWidth - resizeDelta.x;
-			const originalNodeHeight =
-				widgetInstanceNode.current.offsetHeight - resizeDelta.y;
+		const originalNodeWidth =
+			widgetInstanceNode.current.offsetWidth - resizeDelta.x;
+		const originalNodeHeight =
+			widgetInstanceNode.current.offsetHeight - resizeDelta.y;
 
-			const singleCellWidth = originalNodeWidth / oldBounds.width;
-			const singleCellHeight = originalNodeHeight / oldBounds.height;
+		const singleCellWidth = originalNodeWidth / oldBounds.width;
+		const singleCellHeight = originalNodeHeight / oldBounds.height;
 
-			const onResizeDelta = {
-				x: Math.round(resizeDelta.x / singleCellWidth),
-				y: Math.round(resizeDelta.y / singleCellHeight)
-			};
+		const onResizeDelta = {
+			x: Math.round(resizeDelta.x / singleCellWidth),
+			y: Math.round(resizeDelta.y / singleCellHeight)
+		};
 
-			props.onResize?.(oldBounds, onResizeDelta);
-			setResizeDelta({ x: 0, y: 0 });
-		},
-		[props, widgetInstanceNode]
-	);
+		props.onResize?.(oldBounds, onResizeDelta);
+		setResizeDelta({ x: 0, y: 0 });
+	};
 
 	return (
 		<div

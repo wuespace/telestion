@@ -1,6 +1,8 @@
-@import '../../../node_modules/bootstrap/scss/functions';
-@import '../../../node_modules/bootstrap/scss/variables';
-@import '../../../node_modules/bootstrap/scss/mixins';
+@use 'sass:map';
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
 
 /*
 @include color-mode(light) {
@@ -36,7 +38,7 @@ $wuespaces: (
 	'wuespace-900': $wuespace-900
 );
 
-$theme-colors: map-merge(
+$theme-colors: map.merge(
 	$theme-colors,
 	(
 		'primary': $wuespace
@@ -53,4 +55,4 @@ body {
 	}
 }
 
-@import '../../../node_modules/bootstrap/scss/bootstrap';
+@import 'bootstrap/scss/bootstrap';

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData } from 'react-router';
 import { dashboardSchema } from '../../../user-data';
 import { WidgetRenderer } from '../../../widget';
 

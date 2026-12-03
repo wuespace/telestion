@@ -1,16 +1,16 @@
-import { ActionFunctionArgs, generatePath, redirect } from 'react-router-dom';
+import type { ActionFunctionArgs } from 'react-router';
+import { generatePath, redirect } from 'react-router';
 
 import { isLoggedIn } from '../../../auth';
 import { isUserDataUpToDate, loadFileContents } from '../../../utils';
+import type { UserData, WidgetInstance } from '../../../user-data';
 import {
 	getBlankUserData,
 	getUserData,
 	setUserData,
-	UserData,
-	userDataSchema,
-	WidgetInstance
+	userDataSchema
 } from '../../../user-data';
-import { TelestionOptions } from '../../model.ts';
+import type { TelestionOptions } from '../../model.ts';
 import { getWidgetById } from '../../../widget';
 import { promptActionSchema } from './model.ts';
 

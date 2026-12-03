@@ -1,5 +1,5 @@
-import { User } from './model.ts';
-import { NatsConnection } from 'nats.ws';
+import type { User } from './model.ts';
+import type { NatsConnection } from '@nats-io/nats-core';
 
 let currentUser: User | null = null;
 let currentNc: NatsConnection | null = null;

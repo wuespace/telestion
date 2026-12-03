@@ -1,9 +1,10 @@
-import { createContext, ReactNode, SetStateAction, use } from 'react';
-import {
+import type { ReactNode, SetStateAction } from 'react';
+import { createContext, use } from 'react';
+import type {
 	BaseWidgetConfiguration,
 	WidgetConfigurationContextValue
 } from '@wuespace/telestion/widget/configuration/model.tsx';
-import { Widget } from '@wuespace/telestion';
+import type { Widget } from '@wuespace/telestion';
 
 /**
  * The context for widget configuration controls.

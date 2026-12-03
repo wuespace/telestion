@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { FormCheck, FormControl, FormGroup, FormLabel } from 'react-bootstrap';
 import { useConfigureWidgetField } from './hooks.tsx';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export type { BaseWidgetConfiguration } from './model.tsx';
 export * from './hooks.tsx';

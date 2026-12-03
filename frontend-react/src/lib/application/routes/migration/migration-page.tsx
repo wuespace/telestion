@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { z } from 'zod';
-import { useLoaderData, useSubmit } from 'react-router-dom';
+import { useLoaderData, useSubmit } from 'react-router';
 import { Card } from 'react-bootstrap';
 
 import { userDataSchema } from '../../../user-data';
-import { PromptAction } from './model.ts';
+import type { PromptAction } from './model.ts';
 import {
 	NewUserPrompt,
 	ExistingUserPrompt,

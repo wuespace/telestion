@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { SimpleWidget } from './simple-widget.tsx';
-import { Widget } from '../../../lib';
+import type { Widget } from '../../../lib';
 import {
 	WidgetConfigCheckboxField,
 	WidgetConfigTextField,

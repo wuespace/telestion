@@ -1,5 +1,5 @@
-import { UserData } from '../user-data';
-import { Widget } from '../widget';
+import type { UserData } from '../user-data';
+import type { Widget } from '../widget';
 
 /**
  * Represents the options for Telestion.

@@ -1,16 +1,23 @@
-/* eslint-disable @typescript-eslint/no-deprecated */
 import {
 	getNatsConnection,
 	getUser,
 	setNatsConnection,
 	setUser
 } from './state.ts';
-import { LoginError, ErrorMessages } from './model.ts';
-import { connect, NatsError } from 'nats.ws';
+import type { ErrorMessages } from './model.ts';
+import { LoginError } from './model.ts';
+import {
+	AuthorizationError,
+	ConnectionError,
+	ProtocolError,
+	TimeoutError,
+	UserAuthenticationExpiredError,
+	wsconnect
+} from '@nats-io/nats-core';
 import { z } from 'zod';
 import { clearAutoLogin, setAutoLoginCredentials } from './auto-login.ts';
 
-const natsUrlSchema = z.string().url();
+const natsUrlSchema = z.url();
 const credentialsSchema = z.string().min(1).max(800);
 
 /**
@@ -64,16 +71,9 @@ export async function login(
 	// user credentials correct
 
 	try {
-		console.log(
-			'Log in with nats url:',
-			natsUrl,
-			', username:',
-			username,
-			', password:',
-			password
-		);
+		console.log('Log in with nats url:', natsUrl, ', username:', username);
 
-		const nc = await connect({
+		const nc = await wsconnect({
 			servers: natsUrl,
 			name: `frontend-${username}`,
 			user: username,
@@ -83,6 +83,7 @@ export async function login(
 		setUser({ natsUrl, username });
 		setNatsConnection(nc);
 
+		// eslint-disable-next-line @typescript-eslint/no-deprecated -- intentional, see deprecation notice
 		setAutoLoginCredentials({
 			natsUrl,
 			username,
@@ -92,9 +93,16 @@ export async function login(
 		console.log('Successfully logged in');
 		return getUser();
 	} catch (err) {
-		if (err instanceof NatsError) {
+		if (
+			err instanceof AuthorizationError ||
+			err instanceof ConnectionError ||
+			err instanceof ProtocolError ||
+			err instanceof TimeoutError ||
+			err instanceof UserAuthenticationExpiredError
+		) {
 			throw new Error(
-				'Login failed. Please check your connection and credentials, then try again'
+				'Login failed. Please check your connection and credentials, then try again',
+				{ cause: err }
 			);
 		}
 

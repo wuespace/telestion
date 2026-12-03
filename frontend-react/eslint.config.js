@@ -1,87 +1,55 @@
+import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
-import pluginJs from '@eslint/js';
+import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import pluginReact from 'eslint-plugin-react';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
-import pluginPrettier from 'eslint-plugin-prettier/recommended';
-import pluginJsxA11y from 'eslint-plugin-jsx-a11y';
-import pluginTsDoc from 'eslint-plugin-tsdoc';
+import eslintReact from '@eslint-react/eslint-plugin';
+import reactHooks from 'eslint-plugin-react-hooks';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
+import tsdoc from 'eslint-plugin-tsdoc';
+import prettierConfig from 'eslint-config-prettier/flat';
 
-const TS_CONFIG = [
-	...tseslint.configs.strictTypeChecked,
-	...tseslint.configs.stylisticTypeChecked,
+export default defineConfig([
+	globalIgnores(['dist', 'types', 'docs', 'features', 'eslint.config.js']),
 	{
+		files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
+		extends: [
+			js.configs.recommended,
+			tseslint.configs.strictTypeChecked,
+			tseslint.configs.stylisticTypeChecked
+		],
 		languageOptions: {
+			globals: globals.browser,
 			parserOptions: {
-				// projectService: true,
-				project: ['./tsconfig.json', './tsconfig.node.json'],
+				projectService: true,
 				tsconfigRootDir: import.meta.dirname
 			}
-		}
-	},
-	{
+		},
 		rules: {
-			'@typescript-eslint/no-throw-literal': 'off',
 			'@typescript-eslint/no-confusing-void-expression': 'off',
-			'@typescript-eslint/consistent-type-definitions': 'off'
-		}
-	}
-];
-
-const REACT_CONFIG = [
-	pluginReact.configs.flat.recommended,
-	pluginReact.configs.flat['jsx-runtime'],
-	{
-		rules: {
-			'react/no-unescaped-entities': 'off'
+			'@typescript-eslint/consistent-type-definitions': 'off',
+			// required by `verbatimModuleSyntax`
+			'@typescript-eslint/consistent-type-imports': 'error'
 		}
 	},
-	{
-		settings: {
-			react: {
-				version: 'detect'
-			}
-		}
-	}, // eslint-plugin-react-hooks:
 	{
 		files: ['src/**/*.{js,ts,jsx,tsx}'],
-		plugins: {
-			'react-hooks': pluginReactHooks
-		},
+		extends: [
+			eslintReact.configs['recommended-type-checked'],
+			eslintReact.configs['disable-conflict-eslint-plugin-react-hooks'],
+			reactHooks.configs.flat['recommended-latest'],
+			jsxA11y.configs.strict
+		],
 		rules: {
-			'react/react-in-jsx-scope': 'off',
-			'react/prop-types': 'off',
-			...pluginReactHooks.configs.recommended.rules
-		}
-	}
-];
-
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-	{
-		files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}']
-	},
-	{
-		languageOptions: {
-			globals: {
-				...globals.browser
-			}
+			// duplicate of `react-hooks/set-state-in-effect`
+			'@eslint-react/set-state-in-effect': 'off'
 		}
 	},
-	pluginJs.configs.recommended,
-	...TS_CONFIG,
-	...REACT_CONFIG,
-	pluginPrettier,
-	pluginJsxA11y.flatConfigs.strict,
 	{
-		plugins: {
-			tsdoc: pluginTsDoc
-		},
+		plugins: { tsdoc },
 		rules: {
 			'tsdoc/syntax': 'warn'
 		}
 	},
-	{
-		ignores: ['dist', 'types', 'node_modules', 'features', 'eslint.config.js']
-	}
-];
+	// Formatting is handled by Prettier itself (`pnpm run style`), so we only disable conflicting rules here
+	prettierConfig
+]);

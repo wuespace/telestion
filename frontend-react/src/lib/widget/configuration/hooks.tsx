@@ -1,6 +1,7 @@
-import { BaseWidgetConfiguration } from './model.tsx';
+import type { BaseWidgetConfiguration } from './model.tsx';
 import { useConfigureWidget } from './configuration-context.tsx';
-import { SetStateAction, useMemo } from 'react';
+import type { SetStateAction } from 'react';
+import { useMemo } from 'react';
 
 /**
  * A hook to get and set a specific field of the current widget configuration.
@@ -43,7 +44,8 @@ export function useConfigureWidgetField<
 				} catch (e) {
 					if (e instanceof Error)
 						throw new Error(
-							`Type error while trying to set widget configuration field "${name}". Details: ${e.message}`
+							`Type error while trying to set widget configuration field "${name}". Details: ${e.message}`,
+							{ cause: e }
 						);
 					else throw e;
 				}
@@ -55,7 +57,8 @@ export function useConfigureWidgetField<
 		} catch (e) {
 			if (e instanceof Error)
 				throw new Error(
-					`Widget configuration does not contain a property named "${name}". Please adjust your createConfig function. Details: ${e.message}`
+					`Widget configuration does not contain a property named "${name}". Please adjust your createConfig function. Details: ${e.message}`,
+					{ cause: e }
 				);
 			else throw e;
 		}

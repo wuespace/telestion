@@ -1,4 +1,4 @@
-import { UserData } from '@wuespace/telestion';
+import type { UserData } from '@wuespace/telestion';
 
 /**
  * Generates a unique identifier for a dashboard.

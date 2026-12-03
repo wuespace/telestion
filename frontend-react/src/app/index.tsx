@@ -1,4 +1,5 @@
-import { initTelestion, registerWidgets, UserData } from '@wuespace/telestion';
+import type { UserData } from '@wuespace/telestion';
+import { initTelestion, registerWidgets } from '@wuespace/telestion';
 import { simpleWidget } from './widgets/simple-widget';
 import { errorWidget } from './widgets/error-widget';
 import { setAutoLoginCredentials } from '@wuespace/telestion/auth';

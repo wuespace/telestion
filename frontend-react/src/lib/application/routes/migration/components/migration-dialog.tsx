@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Button, Modal, Form } from 'react-bootstrap';
-import { Form as RRForm } from 'react-router-dom';
+import { Form as RRForm } from 'react-router';
 
-import { UserData } from '../../../../user-data';
+import type { UserData } from '../../../../user-data';
 import { getUser } from '../../../../auth';
 
 export interface MigrationDialogProps {
@@ -22,9 +22,9 @@ export function MigrationDialog({
 }: MigrationDialogProps) {
 	const [hasDownloaded, setHasDownloaded] = useState(false);
 	const [isChecked, setIsChecked] = useState(false);
-	const file = new Blob([JSON.stringify(migrationState.oldUserData)], {
-		type: 'application/json'
-	});
+	const backupUrl = `data:application/json;charset=utf-8,${encodeURIComponent(
+		JSON.stringify(migrationState.oldUserData)
+	)}`;
 	const user = getUser();
 
 	if (!user) {
@@ -43,7 +43,7 @@ export function MigrationDialog({
 				</p>
 				<a
 					className="btn btn-secondary"
-					href={URL.createObjectURL(file)}
+					href={backupUrl}
 					download={`${user.username}-${migrationState.previousVersion}.json`}
 					onClick={() => {
 						setHasDownloaded(true);

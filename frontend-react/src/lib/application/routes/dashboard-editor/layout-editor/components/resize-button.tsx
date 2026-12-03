@@ -15,7 +15,7 @@ export function ResizeButton(props: {
 	}, []);
 
 	const onResizeFormSubmit = useCallback(
-		(event: React.FormEvent<HTMLFormElement>) => {
+		(event: React.SubmitEvent<HTMLFormElement>) => {
 			event.preventDefault();
 
 			const form = event.currentTarget;
@@ -60,7 +60,7 @@ export function ResizeButton(props: {
 								max={24}
 								placeholder="Columns"
 								defaultValue={props.defaultWidth}
-								// eslint-disable-next-line jsx-a11y/no-autofocus
+								// eslint-disable-next-line jsx-a11y-x/no-autofocus
 								autoFocus={true}
 							/>
 						</Form.Group>

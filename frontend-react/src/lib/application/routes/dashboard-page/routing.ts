@@ -1,13 +1,10 @@
-import {
-	ActionFunctionArgs,
-	generatePath,
-	LoaderFunctionArgs,
-	redirect
-} from 'react-router-dom';
+import type { ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
+import { generatePath, redirect } from 'react-router';
 
-import { TelestionOptions } from '../../model.ts';
+import type { TelestionOptions } from '../../model.ts';
 import { isLoggedIn } from '../../../auth';
-import { getUserData, setUserData, UserData } from '../../../user-data';
+import type { UserData } from '../../../user-data';
+import { getUserData, setUserData } from '../../../user-data';
 import { isUserDataUpToDate } from '../../../utils';
 
 import { dashboardCreateAction } from '../dashboard.ts';

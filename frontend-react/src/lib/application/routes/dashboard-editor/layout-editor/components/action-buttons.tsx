@@ -1,6 +1,7 @@
 import { Button, ButtonGroup } from 'react-bootstrap';
 
-import { LayoutEditorProps, selectedWidgetId } from '..';
+import type { LayoutEditorProps } from '..';
+import { selectedWidgetId } from '..';
 
 import styles from './layout-editor.module.css';
 import { ResizeButton } from '@wuespace/telestion/application/routes/dashboard-editor/layout-editor/components/resize-button.tsx';
