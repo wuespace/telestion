@@ -24,8 +24,7 @@ services:
     build:
       context: ../backend-features
       dockerfile_inline: |
-        FROM docker:dind
-        RUN apk add --no-cache go
+        FROM golang:1.27-alpine
         WORKDIR /features
         RUN go install github.com/raviqqe/gherkin2markdown@latest
     profiles:
@@ -34,7 +33,7 @@ services:
     volumes:
       - ../backend-features:/features
       - backend-features:/docs
-    entrypoint: 'sh -c "/root/go/bin/gherkin2markdown /features /docs && cp /features/README.md /docs/README.md"'
+    entrypoint: 'sh -c "/go/bin/gherkin2markdown /features /docs && cp /features/README.md /docs/README.md"'
 
   frontend-react:
     build:
